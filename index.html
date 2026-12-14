@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ORION AI PRO">
+  <title>ORION AI PRO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">ORION <span>AI PRO</span></div><div class="brand-sub">TRADING INTELLIGENCE</div></div></div>
+    <div class="status"><i></i> MOTOR LOCAL</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">CENTRO DE ANÁLISIS</p><h1>Tu mercado.<br><em>Tu estrategia.</em></h1><p class="muted">Señales técnicas experimentales para análisis de 1 minuto.</p></div>
+      <div class="orb"><span>ORION</span><b>✦</b></div>
+    </section>
+
+    <section class="panel controls">
+      <div class="section-head"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Mercado de análisis</h2></div><span class="tag">MODO SIMULACIÓN</span></div>
+      <div class="control-grid">
+        <label>Activo<input id="asset" value="EUR/USD" maxlength="20"></label>
+        <label>Temporalidad<select id="timeframe"><option value="1m">1 minuto</option><option value="5m">5 minutos</option><option value="15m">15 minutos</option></select></label>
+      </div>
+      <div class="button-row"><button class="primary" id="analyze">Analizar mercado</button><button class="secondary" id="demo">Cargar datos demo</button></div>
+      <label class="upload">Importar velas CSV<input id="csvFile" type="file" accept=".csv,text/csv"></label>
+      <p class="hint">CSV esperado: time, open, high, low, close (volumen opcional). Los datos demo son sintéticos.</p>
+    </section>
+
+    <section class="signal-card panel" id="signalCard">
+      <div class="section-head"><div><p class="eyebrow">SEÑAL CONSENSUADA</p><h2 id="signalTitle">ESPERANDO DATOS</h2></div><div class="signal-badge wait" id="signalBadge">WAIT</div></div>
+      <p class="muted" id="signalText">Carga datos de velas o usa la simulación para iniciar el análisis.</p>
+      <div class="signal-stats"><div><span>VOTOS CALL</span><b id="callVotes">—</b></div><div><span>VOTOS PUT</span><b id="putVotes">—</b></div><div><span>ESTRATEGIAS</span><b>6</b></div></div>
+      <p class="disclaimer">Una señal técnica no predice el resultado ni garantiza beneficios. No ejecuta operaciones.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">PRECIO</p><h2 id="chartTitle">Gráfico de velas</h2></div><span class="tag" id="barCount">0 velas</span></div>
+      <canvas id="chart" height="230" aria-label="Gráfico de velas"></canvas>
+      <div class="chart-legend"><span><i class="up"></i> Alcista</span><span><i class="down"></i> Bajista</span><span id="lastPrice">Último: —</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">MOTORES</p><h2>Seis estrategias</h2></div><span class="tag">EXPERIMENTALES</span></div>
+      <div class="strategy-list" id="strategyList">
+        <div class="strategy"><b>Alpha</b><span>EMA 9 / 21 / 50</span><strong>—</strong></div>
+        <div class="strategy"><b>Vector</b><span>MACD y señal</span><strong>—</strong></div>
+        <div class="strategy"><b>Pulse</b><span>RSI y momentum</span><strong>—</strong></div>
+        <div class="strategy"><b>Nova</b><span>Bollinger y expansión</span><strong>—</strong></div>
+        <div class="strategy"><b>Orión</b><span>Patrón de vela</span><strong>—</strong></div>
+        <div class="strategy"><b>Apex</b><span>Filtro combinado</span><strong>—</strong></div>
+      </div>
+    </section>
+
+    <section class="panel indicators">
+      <div class="section-head"><div><p class="eyebrow">LECTURAS TÉCNICAS</p><h2>Indicadores</h2></div></div>
+      <div class="indicator-grid">
+        <div><span>RSI (14)</span><b id="rsi">—</b></div>
+        <div><span>EMA (9)</span><b id="ema9">—</b></div>
+        <div><span>EMA (21)</span><b id="ema21">—</b></div>
+        <div><span>MACD</span><b id="macd">—</b></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">REGISTRO LOCAL</p><h2>Historial de análisis</h2></div><button class="text-button" id="clearHistory">Limpiar</button></div>
+      <div id="history" class="history-empty">Todavía no hay análisis guardados.</div>
+    </section>
+  </main>
+  <footer>ORION AI PRO <span>·</span> Herramienta de análisis y simulación. No es asesoría financiera.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
